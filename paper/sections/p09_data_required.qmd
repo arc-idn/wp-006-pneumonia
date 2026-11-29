@@ -1,0 +1,26 @@
+# Data still required {#sec-data-required}
+
+The available claims limit the answers to the eight research questions. @tbl-data-required lists data needed to answer questions beyond the claims.
+
+```{r}
+#| label: tbl-data-required
+#| tbl-cap: "Data still required"
+tab(data.frame(
+  Data = c("Results of imaging, culture and molecular tests linked to claims", "Vaccination record of each child, including the pneumococcal vaccine",
+           "Counts of all facility visits by cause", "Population counts by age and province", "Outcome after discharge and a death register",
+           "Household wealth and cooking fuel", "Members of JKN in 2024 by province and segment", "Answers on three doses of the pneumococcal vaccine in the survey of 2023"),
+  `What the data would show` = c(
+    "The pathogen, the fraction of pneumonia preventable by vaccination and the severity at presentation",
+    "Whether vaccinated children are admitted less often, and which children are not reached",
+    "Whether the rise after 2021 is more pneumonia or more use of services in general",
+    "Rates of pneumonia by age group and by province, free of the age structure of the members",
+    "Deaths after discharge and outside hospital, and the full 30-day readmission of any cause",
+    "Whether the lower served rate of subsidised members reflects need or access",
+    "A denominator for the rate of 2024 and for the rates by province and segment of one year",
+    "The coverage of the pneumococcal vaccine, which the analysis does not yet use"),
+  Status = c("Not in the claims sample", "Not in the claims sample", "In the sample; not yet tabulated", "Public statistics; not yet linked", "Not in the claims sample",
+             "Not in the claims sample; the surveys hold it for the community", "Not released by DJSN", "In the survey data; not yet analysed"),
+  check.names = FALSE))
+```
+
+*Note.* The sample extraction retains only claims with a case code, so counting all visits requires a new extraction of the regular sample. *Source:* this study.

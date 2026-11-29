@@ -1,0 +1,453 @@
+# Results {#sec-results}
+
+## The served population at a glance {#sec-overview}
+
+**JKN served nearly two million people with pneumonia or lower respiratory infection in 2024; most patients were seen at one level of care only, and subsidised members were served less often than other members.** The weighted number of patients served rose from `r N$y15$text` in 2015 to `r N$y24$text` in 2024 (@tbl-headline). Children younger than five years and adults aged 60 years and older are over-represented among the patients, and nearly all hospital claims carry the unspecified code J18. The verified amount of hospital claims reached IDR `r N$cost24_tn$text` trillion in 2024, and inpatient care accounted for `r N$inp_share$text`.
+
+```{r}
+#| label: tbl-headline
+#| tbl-cap: "Headline figures of the paper"
+tab(data.frame(
+  Indicator = c("Patients served in 2024 (weighted)", "Patients served in 2015 (weighted)", "Served rate per 100,000 members, 2023", "Patients served in 2015-2024, each counted once (weighted)",
+                "Patients in the sample, 2015-2024", "Children younger than five years among the patients", "Hospital claims with pneumonia that carry the unspecified code J18, 2024",
+                "Patients seen in hospital only, primary care only and both", "Case fatality in hospital, inpatient episodes with pneumonia", "Pneumonia admissions followed by a pneumonia admission within 30 days",
+                "Verified amount of hospital claims, 2024", "Share of the amount in inpatient claims, 2024", "Share of the amount carried by the highest 10% of patients",
+                "Served rate per 1,000 members, subsidised national-budget segment against self-paying segment"),
+  Value = c(N$y24$text, N$y15$text, N$rate23$text, N$wt_total$text, N$n_cohort$text, N$u5_share$text, N$j18_24$text,
+            paste0(N$cov_fkrtl$text, ", ", N$cov_fktp$text, ", ", N$cov_both$text), N$cfr$text, N$readm_per_adm$text,
+            paste0("IDR ", N$cost24_tn$text, " trillion"), N$inp_share$text, N$par10$text, paste0(N$seg_apbn$text, " against ", N$seg_pbpu$text)),
+  check.names = FALSE))
+```
+
+*Note.* Patients are unique persons, weighted by PSTV15. The verified amount is the amount of hospital claims (FKL48). *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; this study.
+
+## RQ1: How many people did JKN serve each year, and how did the number change? {#sec-rq1}
+
+### Patients served per year {#sec-rq1-trend}
+
+**The weighted number of patients served rose from `r N$y15$text` in 2015 to `r N$y24$text` in 2024, with a fall in 2020 and 2021.** From `r N$y19$text` in 2019, the number fell to `r N$y20$text` in 2020 and `r N$y21$text` in 2021, down `r N$fall_2020$text` and `r N$fall_2021$text` from 2019, then recovered to `r N$y23$text` in 2023 and `r N$y24$text` in 2024 (@fig-prev-year). The 2024 count was `r N$gain_2024$text` above the 2019 count, while the 2023 count was `r N$gain_2023$text` above the 2019 count.
+
+```{r}
+#| label: fig-prev-year
+#| fig-cap: !expr 'paste0("**Patients served rose ", N$fold_24_15$text, "-fold from 2015 to 2024, with a fall in 2020 and 2021 and a steep rise after 2021.** Weighted unique patients with a pneumonia or lower respiratory infection code in a hospital or primary-care claim, by diagnostic group, in millions. Companion: @tbl-prev-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.9
+f_prev_year()
+```
+
+**The rate per 100,000 members fell in 2020 and 2021 and rose to `r N$rate23$text` in 2023, because the number of patients grew faster than the membership.** The rate was `r N$rate15$text` in 2015 and `r N$rate19$text` in 2019, fell to `r N$rate20$text` in 2020 and `r N$rate21$text` in 2021, then reached `r N$rate22$text` in 2022 and `r N$rate23$text` in 2023 (@tbl-prev-year). From 2015 to 2023, membership grew `r N$mem_fold$text`-fold while the number of patients grew `r N$fold_23_15$text`-fold. DJSN gave no dated membership total for 2024, so the table leaves the 2024 rate blank.
+
+```{r}
+#| label: tbl-prev-year
+#| tbl-cap: "Patients served per year and rate per 100,000 JKN members"
+t_prev_year()
+```
+
+*Note.* Annual counts of unique patients, in the sample and weighted. Members are the DJSN national totals for JKN, 2015-2023. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; DJSN.
+
+**The rise after 2021 appears in the sample as well as in the weighted counts. The claims cannot say whether the cause is more disease, more recording or more enrolment.** The sample counts `r N$raw21$text` patients in 2021, `r N$raw23$text` in 2023 and `r N$raw24$text` in 2024. The weighted number of patients with unspecified pneumonia rose from `r N$j18_21$text` in 2021 to `r N$j18_23$text` in 2023, while inpatient claims in the sample rose from `r N$inp_raw21$text` to `r N$inp_raw23$text`. Of the `r N$y24$text` patients served in 2024, `r N$new24$text` (`r N$new24_share$text`) had no earlier claim with a case code in the sample. The observation window starts in 2015, so a first claim in the window does not mark the patients' first illness.
+
+## RQ2: Who are the patients? {#sec-rq2}
+
+### Age and sex {#sec-rq2-age}
+
+**Adults aged 18 to 59 years are the largest group of patients (`r N$age_1859$text`), but children younger than five years and adults aged 60 years and older are far more common among patients than members of JKN.** Children younger than five years account for `r N$u5_share$text` of patients and `r N$u5_mem$text` of members, and adults aged 60 years and older account for `r N$age_60$text` of patients and `r N$mem_60$text` of members (@fig-age). The representation index is `r N$repr_inf$text` for infants, `r N$repr_14$text` for children aged 1 to 4 years, `r N$repr_60$text` for adults aged 60 years and older and `r N$repr_1859$text` for adults aged 18 to 59 years (@tbl-repr).
+
+```{r}
+#| label: fig-age
+#| fig-cap: !expr 'paste0("**Adults aged 18 to 59 years are the largest group of patients, and the share of children younger than five years and of adults aged 60 years and older is far above the share among members.** Weighted unique patients by age at the first claim, in millions, with the share of all patients. Companion: @tbl-repr. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.9
+f_age()
+```
+
+**Admission to hospital is most frequent at the two extremes of age.** At least one admission was recorded for `r N$inp_inf$text` of infants, `r N$inp_14$text` at ages 1 to 4 years, `r N$inp_517$text` at ages 5 to 17 years, `r N$inp_1859$text` at ages 18 to 59 years and `r N$inp_60$text` at ages 60 years and older (@fig-inp-age).
+
+```{r}
+#| label: fig-inp-age
+#| fig-cap: !expr 'paste0("**Admission was recorded for ", N$inp_inf$text, " of the infants and ", N$inp_60$text, " of the adults aged 60 years and older, against ", N$inp_517$text, " of the children aged 5 to 17 years and ", N$inp_1859$text, " of the adults aged 18 to 59 years.** Share of the patients of each age group with at least one inpatient claim, in the sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-height: 4.5
+f_inp_age()
+```
+
+**Boys outnumber girls among the youngest patients, and women outnumber men among adults of working age.** Males are `r N$male_pat$text` of the patients and `r N$male_mem$text` of the members. The male share is `r N$male_inf$text` among infants and `r N$male_14$text` among children aged 1 to 4 years, and women are `r N$female_1859$text` of the patients aged 18 to 59 years (@fig-age-sex).
+
+```{r}
+#| label: fig-age-sex
+#| fig-cap: !expr 'paste0("**Boys are the majority among infants and young children, and women are the majority among adults aged 18 to 59 years.** Share of male and female patients within each age group, weighted unique patients. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.5
+f_age_sex()
+```
+
+### Diagnostic groups and characteristics {#sec-rq2-groups}
+
+**Unspecified pneumonia (J18) is the diagnostic group of `r N$grp_j18$text` of the patients, other lower respiratory infection (J20 to J22) of `r N$grp_lri$text` and pneumonia with a named pathogen or type (J12 to J17) of `r N$grp_spec$text`.** The groups differ by level of care. Unspecified pneumonia accounts for `r N$grp_j18_fkrtl$text` of patients with a hospital claim, while other lower respiratory infection accounts for `r N$grp_lri_fktp$text` of patients with a primary-care claim (@tbl-table1). RQ8 describes patient characteristics by segment, class of care and island.
+
+```{r}
+#| label: tbl-table1
+#| tbl-cap: "Characteristics of the patients, by level of care, against the members of JKN"
+t_table1()
+```
+
+*Note.* Percentages are column shares of weighted unique patients. Patients with claims at both levels appear in both level columns. The general population comes from the weighted JKN member file. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-table1-n
+#| tbl-cap: "Denominators of the table of characteristics"
+t_table1_n()
+```
+
+*Note.* Unique patients and members. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## RQ3: What do the claims say about cause and prevention? {#sec-rq3}
+
+### Diagnostic codes and the vaccine-preventable fraction {#sec-rq3-codes}
+
+**Nearly all hospital claims with pneumonia carry the unspecified code J18.** The unspecified code accounted for `r N$j18_24$text` of hospital claims with a pneumonia code (J12 to J18) in 2024, with annual shares between `r N$j18_min$text` and `r N$j18_max$text` from 2015 to 2024 (@fig-j18). Among hospital claims with a four-character code, bronchopneumonia without a named pathogen (J18.0) accounts for `r N$dx_j180$text`, pneumonia without a named pathogen (J18.9) for `r N$dx_j189$text` and acute bronchitis (J20.9) for `r N$dx_j209$text` (@tbl-dx-detail).
+
+```{r}
+#| label: fig-j18
+#| fig-cap: !expr 'paste0("**The unspecified code J18 held ", N$j18_24$text, " of the hospital claims with pneumonia in 2024 and never less than ", N$j18_min$text, " in the decade.** Share of hospital claims with a pneumonia code (J12 to J18) carrying J18, by year, in the sample; each claim has one code, the first filled of the diagnosis fields. Companion: @tbl-dx-detail. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-height: 4.5
+f_j18()
+```
+
+```{r}
+#| label: tbl-dx-detail
+#| tbl-cap: "Hospital claims by detailed diagnosis code"
+t_dx_detail()
+```
+
+*Note.* Hospital claims with a four-character diagnosis code. Percentages are shares of the sample claims in the table. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**The pneumococcal, *Haemophilus influenzae* and viral codes are rare, so claims cannot show how much pneumonia vaccination could prevent.** Among patients with pneumonia in hospital claims, the sample counts `r N$jp13$text` with a pneumococcal code (J13), `r N$jp14$text` with a *Haemophilus influenzae* code (J14) and `r N$jp12$text` with a viral code (J12), out of `r N$pneu_pts$text` patients (@fig-vprev). Patients with any of the three codes make up `r N$vprev_pct$text` of patients with pneumonia in hospital claims. Hospitals rarely identify the pathogen, and even Jain and colleagues' careful study of hospitalised adults found a cause for only `r N$jain_path$text` of patients [@jain2015]. Claims therefore cannot show the vaccine-preventable fraction of pneumonia.
+
+```{r}
+#| label: fig-vprev
+#| fig-cap: !expr 'paste0("**Pneumococcal, Haemophilus influenzae and viral pneumonia are named on few claims.** Weighted hospital claims with a code that names a pathogen preventable by vaccination, in thousands. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.1
+f_vprev()
+```
+
+### Community prevalence and immunisation {#sec-rq3-community}
+
+**The community surveys show a pneumonia prevalence of `r N$rk18$text` in 2018 and `r N$rk23$text` in 2023; the values are two levels from two instruments, not a fall.** Both surveys ask about pneumonia diagnosed by a health worker in the last 12 months, and the estimates project to `r N$rk18_cases$text` people in 2018 and `r N$rk23_cases$text` in 2023 (@fig-riskesdas-prev). The prevalence of acute respiratory infection in the last month was `r N$ari18$text` in 2018 and `r N$ari23$text` in 2023. The survey question changed between waves. The 2023 question no longer mentions a chest X-ray or names a doctor, nurse or midwife. Symptom questions ask about breathlessness with fever, cough and difficult breathing.
+
+```{r}
+#| label: fig-riskesdas-prev
+#| fig-cap: !expr 'paste0("**Community pneumonia and acute respiratory infection are shown as two separate levels, one for each survey, because the questions differ.** Weighted prevalence in the whole population; pneumonia diagnosed by a health worker in the last 12 months, and acute respiratory infection in the last month. The value of 2023 is a lower bound. Source: Riskesdas 2018 and SKI 2023.")'
+#| fig-height: 4.5
+f_riskesdas_prev()
+```
+
+**Aligning the questions closes only part of the gap between the two surveys.** Standardising to the 2018 age structure gives a 2023 prevalence of `r N$rk23_std$text`, applying one symptom rule to both waves gives `r N$rk_sym18$text` in 2018 and `r N$rk_sym23$text` in 2023, and restricting diagnoses to the last month gives `r N$rk_last18$text` and `r N$rk_last23$text` (@tbl-comparability). The 2018 estimate is `r N$ratio_12m$text` times the 2023 estimate for the published indicator and `r N$ratio_last$text` times the 2023 estimate for diagnoses in the last month. The 2023 survey is therefore a lower bound, and the difference between waves is not a change in the burden of disease.
+
+```{r}
+#| label: tbl-comparability
+#| tbl-cap: "Comparability of the two survey waves: what aligning the data allows"
+t_comparability()
+```
+
+*Note.* Weighted, all ages (`r N$cmp_n18$text` people in 2018 and `r N$cmp_n23$text` in 2023); the 95% confidence interval follows the survey design. The standardised row weights the rates of 2023 in ten age groups by the age structure of 2018. Last month: diagnosed less than one month ago. Symptom rule: diagnosed, or fever with cough and difficult breathing. Questions: Riskesdas 2018, A03 and A04; SKI 2023, A09 to A11. *Source:* Riskesdas 2018 and SKI 2023.
+
+**In 2023, JKN served `r N$served23_pn$text` patients with a pneumonia code, `r N$served_ratio$text` of the `r N$rk23_cases$text` people the survey counts as diagnosed with pneumonia in the whole population.** With the group of other lower respiratory infection (J20 to J22) added, JKN served `r N$served23$text` patients in 2023, more than the survey count (@tbl-gap). Different definitions prevent direct comparison because the survey asks about a health-worker diagnosis in the 12 months before the interview and JKN counts patients with a coded claim in a calendar year. The comparison gives direction only. The JKN claims count and the 2023 survey count are of the same order, and the survey is a lower bound.
+
+```{r}
+#| label: tbl-gap
+#| tbl-cap: "Pneumonia in the community survey and in JKN claims"
+t_gap()
+```
+
+*Note.* Estimated persons: community survey of 2023, pneumonia diagnosed by a health worker in 12 months; JKN, weighted patients with a case code in 2023. *Source:* SKI 2023; BPJS Kesehatan Sample Data, regular sample, 2023.
+
+**Immunisation coverage with the vaccines related to childhood pneumonia was below the reference line of 90% in both surveys.** Coverage with three doses of the diphtheria, pertussis, tetanus, hepatitis B and *Haemophilus influenzae* type b vaccine (DPT-Hib3) was `r N$dpt18$text` in 2018 and `r N$dpt23$text` in 2023, while measles-rubella vaccine coverage was `r N$mr18$text` and `r N$mr23$text` (@fig-immun). The 2018 survey did not ask about the pneumococcal vaccine. The 2023 survey asks about three doses of the pneumococcal vaccine, but the paper does not analyse the doses.
+
+```{r}
+#| label: fig-immun
+#| fig-cap: !expr 'paste0("**Coverage of DPT-Hib3 was ", N$dpt18$text, " in 2018 and ", N$dpt23$text, " in 2023, and coverage of measles-rubella was ", N$mr18$text, " and ", N$mr23$text, ".** Share of children with the vaccine, by survey. The dashed line marks a reference level of 90%. Source: Riskesdas 2018 and SKI 2023.")'
+#| fig-height: 4.5
+f_immun()
+```
+
+## RQ4: Which services do patients use? {#sec-rq4}
+
+### Levels of care {#sec-rq4-levels}
+
+**Most patients are seen at one level only: `r N$cov_fkrtl$text` in hospital alone, `r N$cov_fktp$text` in primary care alone and `r N$cov_both$text` at both levels.** Primary care alone accounts for `r N$cov_fktp$text` of the patients, while the largest group, `r N$cov_fkrtl$text`, appears in hospital claims only (@fig-coverage). A patient seen only in hospital may have reached the hospital without a primary-care claim carrying a pneumonia code.
+
+```{r}
+#| label: fig-coverage
+#| fig-cap: !expr 'paste0("**More than half the patients appear in hospital claims only, one in three in primary-care claims only, and one in ten at both levels.** Weighted unique patients by the levels of care with a claim, in millions, with the share of all patients. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.1
+f_coverage()
+```
+
+**Hospital outpatient visits rose `r N$out_fold$text`-fold and inpatient visits `r N$inp_fold$text`-fold between 2015 and 2024, while primary-care visits rose `r N$fktp_fold$text`-fold after a fall in 2020.** Weighted hospital outpatient visits rose from `r N$out15$text` in 2015 to `r N$out24$text` in 2024, hospital inpatient visits from `r N$inp15$text` to `r N$inp24$text`, and primary-care visits from `r N$fktp15$text` to `r N$fktp24$text` (@fig-util). Primary-care visits fell from `r N$fktp19$text` in 2019 to `r N$fktp20$text` in 2020 and did not return to the level of 2018 or 2019 by 2024 (@fig-fktp-year).
+
+```{r}
+#| label: fig-util
+#| fig-cap: !expr 'paste0("**Hospital visits rose steadily while primary-care visits fell in 2020 and recovered only in part.** Weighted visits and claims by level of care and year, in millions. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.9
+f_util()
+```
+
+```{r}
+#| label: fig-fktp-year
+#| fig-cap: !expr 'paste0("**Primary-care visits with a pneumonia code fell by ", N$fktp_fall$text, " from 2019 to 2020 and stood at ", N$fktp24$text, " in 2024.** Weighted visits to primary-care facilities with a pneumonia or lower respiratory infection code in the primary-care diagnosis field, in millions. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.5
+f_fktp_year()
+```
+
+**Outpatient claims are `r N$set_out$text` of the weighted hospital claims, and private hospitals file `r N$own_priv$text` of the claims.** From 2015 to 2024, hospital claims numbered `r N$set_out_wt$text` for outpatient care and `r N$set_inp_wt$text` for inpatient care, with `r N$own_priv_wt$text` claims from private hospitals and `r N$own_pub_wt$text` from public hospitals (@fig-setting).
+
+```{r}
+#| label: fig-setting
+#| fig-cap: !expr 'paste0("**Outpatient claims outnumber inpatient claims, and private hospitals file more claims than public hospitals.** Weighted hospital claims, 2015 to 2024, by setting (left) and by ownership of the hospital (right), in millions. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.2
+f_setting()
+```
+
+### Referral and registration near home {#sec-rq4-referral}
+
+**The link between a hospital claim and a primary-care referral is recorded from 2018 and covers about `r N$ref_2024$text` of the hospital claims in 2024.** The share was `r N$ref_2015$text` in 2015 and 2016, `r N$ref_2017$text` in 2017 and `r N$ref_2018$text` in 2018, then reached `r N$ref_2020$text` in 2020 and `r N$ref_2024$text` in 2024 (@fig-referral). The low values before 2018 describe the recording of the field, not patient care.
+
+```{r}
+#| label: fig-referral
+#| fig-cap: !expr 'paste0("**The share of hospital claims with a primary-care referral link is near zero before 2018, then ", N$ref_2018$text, " in 2018 and ", N$ref_2024$text, " in 2024.** Hospital claims with a referral link from primary care (field FKP02) as a share of all hospital claims of the patients, in the sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-height: 4.5
+f_referral()
+```
+
+**For `r N$refr_hosp$text` of the admissions with a recorded referrer, the referring facility is a hospital, and the field does not say whether the hospital is the admitting hospital.** The recorded referrer is a community health centre for `r N$refr_puskesmas$text` of the admissions, a primary clinic for `r N$refr_clinic$text` and a general practitioner for `r N$refr_gp$text` (@fig-referrer). Of `r N$refg_tot$text` admissions with a known origin, the referring facility was in the admitting hospital's district for `r N$refg_same$text`, in another district of the same province for `r N$refg_cross$text` and in another province for `r N$refg_prov$text`.
+
+```{r}
+#| label: fig-referrer
+#| fig-cap: !expr 'paste0("**A hospital is the recorded referrer for ", N$refr_hosp$text, " of the admissions with a referrer.** The eight most frequent types of the referring facility for inpatient claims, with the share, in the sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-height: 4.1
+f_referrer()
+```
+
+**Most members are registered with a primary-care facility close to home.** Of the `r N$mf_tot$text` member rows of the patients, `r N$mf_prov$text` have a registered facility in the province of residence and `r N$mf_kab$text` in the district of residence. Registration near home and referral inside the district describe care close to home for most patients.
+
+## RQ5: How severe is hospital care, and how many patients die or return? {#sec-rq5}
+
+### Length of stay, severity and entry {#sec-rq5-stay}
+
+**The median stay of an inpatient episode with pneumonia is `r N$los_med$text` days, and the stay is longest in class A hospitals.** Mean stays are `r N$los_mean_j18$text` days for unspecified pneumonia and `r N$los_mean_spec$text` days for pneumonia with a named pathogen or type, with a median of `r N$los_med$text` days in both groups (@fig-los). Mean stays are `r N$los_a$text` days in class A hospitals (median `r N$los_a_med$text` days), `r N$los_c$text` days in class C hospitals and `r N$los_d$text` days in class D hospitals (@tbl-los-class).
+
+```{r}
+#| label: fig-los
+#| fig-cap: !expr 'paste0("**The median stay is ", N$los_med$text, " days for both pneumonia groups, and the stay of pneumonia with a named pathogen has a longer upper range.** Median length of stay of inpatient episodes with the interquartile range, by diagnostic group, 0 to 365 days. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-height: 4.5
+f_los()
+```
+
+```{r}
+#| label: tbl-los-class
+#| tbl-cap: "Length of stay by class of hospital"
+t_los_class()
+```
+
+*Note.* Inpatient episodes with pneumonia in the sample; stay in days. Class A hospitals are the largest referral hospitals. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**Severe casemix groups hold `r N$sev_severe$text` of the weighted inpatient claims with pneumonia, mild groups `r N$sev_mild$text` and moderate groups `r N$sev_mod$text`.** The inpatient severity field FKL23 uses 2 for mild, 3 for moderate and 4 for severe (@fig-severity). An intensive-care or ventilator marker appears in the casemix groups for `r N$icu_n$text` of the `r N$icu_inp$text` hospital inpatient claims (`r N$icu_pct$text`). The marked share is a lower bound because the group name captures only some intensive care. Emergency department entry accounted for `r N$igd24$text` of hospital claims in 2024, with annual shares between `r N$igd_min$text` and `r N$igd_max$text` (@fig-emergency).
+
+```{r}
+#| label: fig-severity
+#| fig-cap: !expr 'paste0("**Severe casemix groups hold ", N$sev_severe$text, " of the inpatient claims.** Weighted hospital inpatient claims with pneumonia by the severity level of the casemix group (field FKL23: 2 mild, 3 moderate, 4 severe), in thousands. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.1
+f_severity()
+```
+
+```{r}
+#| label: fig-emergency
+#| fig-cap: !expr 'paste0("**Entry through the emergency department ranged from ", N$igd_min$text, " to ", N$igd_max$text, " of the hospital claims, with a peak in 2021.** Share of hospital claims entering through the emergency department, by year, in the sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-height: 4.5
+f_emergency()
+```
+
+### Death in hospital and readmission {#sec-rq5-outcome}
+
+**The case fatality in hospital is `r N$cfr$text` of the inpatient episodes with pneumonia, and the case fatality rises sharply with age.** The sample records `r N$cfr_deaths$text` deaths in `r N$cfr_n$text` episodes. The case fatality is `r N$cfr_inf$text` among infants, `r N$cfr_14$text` at ages 1 to 4 years, `r N$cfr_517$text` at ages 5 to 17 years, `r N$cfr_1859$text` at ages 18 to 59 years and `r N$cfr_60$text` at ages 60 years and older (@fig-cfr-age). The case fatality is `r N$cfr_spec$text` for pneumonia with a named pathogen or type and `r N$cfr_j18$text` for unspecified pneumonia (@fig-cfr-group). The crude shares count deaths recorded in hospital claims, without adjustment for age, comorbidity or severity at admission.
+
+```{r}
+#| label: fig-cfr-age
+#| fig-cap: !expr 'paste0("**The case fatality in hospital is under 2% among children and rises to ", N$cfr_1859$text, " among adults aged 18 to 59 years and ", N$cfr_60$text, " among adults aged 60 years and older.** Inpatient episodes with pneumonia ending in death in hospital (discharge status FKL14 equal to 3), as a share of all episodes, by age at the episode, in the sample; crude. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-height: 4.9
+f_cfr_age()
+```
+
+```{r}
+#| label: fig-cfr-group
+#| fig-cap: !expr 'paste0("**The case fatality is ", N$cfr_spec$text, " for pneumonia with a named pathogen or type and ", N$cfr_j18$text, " for unspecified pneumonia.** Inpatient episodes with pneumonia ending in death in hospital, as a share of the episodes of each diagnostic group, in the sample; crude. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-height: 4.5
+f_cfr_group()
+```
+
+**The weighted number of deaths on hospital claims rose from `r N$death15$text` in 2015 to `r N$death24$text` in 2024.** The count was lowest in 2017, at `r N$death17$text`, and reached `r N$death23$text` in 2023 (@fig-deaths). The counts cover deaths recorded on claims with a case code and exclude deaths after discharge or outside hospital.
+
+```{r}
+#| label: fig-deaths
+#| fig-cap: !expr 'paste0("**Weighted deaths in hospital on pneumonia claims were ", N$death17$text, " in 2017 and ", N$death24$text, " in 2024.** Hospital claims with a pneumonia or lower respiratory infection code and a discharge status of deceased, by year, weighted, in thousands. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.5
+f_deaths()
+```
+
+**Among the repeat pneumonia admissions of the same patients, `r N$readm$text` began within 30 days of the previous discharge.** The sample holds `r N$readm_n$text` pneumonia admissions with an earlier pneumonia admission for the same patient, and `r N$readm_k$text` of the repeat admissions followed within 30 days. Of all `r N$cfr_n$text` admissions with pneumonia, `r N$readm_k$text` admissions (`r N$readm_per_adm$text`) were followed by a pneumonia admission within 30 days. The share counts only pneumonia admissions in the sample and is therefore a lower bound for readmission of any cause. For `r N$readm_pairs$text` pairs of same-day admissions for the same patient, the three possible orders give readmission counts of `r N$readm_ord_a$text`, `r N$readm_ord_b$text` or `r N$readm_ord_c$text`. The analysis orders admissions by admission date, then by discharge date.
+
+## RQ6: Which other conditions are recorded together with pneumonia? {#sec-rq6}
+
+**Hypertension, chronic obstructive pulmonary disease and tuberculosis are the conditions recorded most often in the hospital claims of the patients.** Among the `r N$n_hosp$text` patients with a hospital claim, hypertension is recorded for `r N$cm_ht$text`, chronic obstructive pulmonary disease for `r N$cm_copd$text`, tuberculosis for `r N$cm_tb$text` and diabetes for `r N$cm_dm$text` (@fig-comorbid). Heart failure and ischaemic heart disease are each recorded for `r N$cm_hf$text`, asthma for `r N$cm_asthma$text`, and chronic kidney disease and stroke for `r N$cm_ckd$text` each. Malnutrition is recorded for `r N$cm_malnut$text`. The analysis identifies conditions from admission and secondary diagnoses, so the shares for 2015 to 2018 are too low and all shares are lower bounds.
+
+```{r}
+#| label: fig-comorbid
+#| fig-cap: !expr 'paste0("**Hypertension was recorded for ", N$cm_ht$text, " and chronic obstructive pulmonary disease for ", N$cm_copd$text, " of the patients with a hospital claim.** Patients with a code of the condition in the admission or secondary diagnosis of any hospital claim, as a share of the ", N$n_hosp$text, " patients with a hospital claim, in the sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-height: 4.9
+f_comorbid()
+```
+
+**About half of the patients with a coded diagnosis carry none of five chronic condition groups, and one in nine carries three or more.** Of the `r N$cc_n$text` patients with a coded diagnosis field, `r N$cc_0$text` carry none of diabetes, hypertension, ischaemic heart disease, chronic obstructive pulmonary disease, asthma or chronic kidney disease, and `r N$cc_1$text` carry one, `r N$cc_2$text` carry two and `r N$cc_3$text` carry three or more (@fig-comorbid-count). Another `r N$cc_nc$text` patients with a hospital claim have no coded diagnosis field and are not in the figure.
+
+```{r}
+#| label: fig-comorbid-count
+#| fig-cap: !expr 'paste0("**Half of the patients carry none of five chronic condition groups, and ", N$cc_3$text, " carry three or more.** Share of the ", N$cc_n$text, " patients with a coded diagnosis field by the number of condition groups recorded (diabetes, hypertension, ischaemic heart disease, chronic obstructive pulmonary disease or asthma, chronic kidney disease), in the sample; ", N$cc_nc$text, " patients with no coded diagnosis field are not shown. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-height: 4.1
+f_comorbid_count()
+```
+
+## RQ7: What does pneumonia care cost JKN? {#sec-rq7}
+
+### Spending by year, setting, age and group {#sec-rq7-cost}
+
+**The verified amount of hospital claims with pneumonia rose from IDR `r N$cost15$text` billion in 2015 to IDR `r N$cost24$text` billion in 2024.** From IDR `r N$cost19$text` billion in 2019, the amount fell to IDR `r N$cost20$text` billion in 2020 before rising to IDR `r N$cost22$text` billion in 2022 and IDR `r N$cost23$text` billion in 2023 (@fig-cost-year). The mean claim amount fell from IDR `r N$mean15$text` in 2015 to IDR `r N$mean24$text` in 2024, so the rise in spending follows the number of claims despite the lower mean claim amount (@tbl-cost-year).
+
+```{r}
+#| label: fig-cost-year
+#| fig-cap: !expr 'paste0("**The verified amount rose from IDR ", N$cost15$text, " billion in 2015 to IDR ", N$cost24$text, " billion in 2024, with a fall in 2020.** Verified amount (FKL48) of hospital claims with pneumonia or lower respiratory infection, weighted national projection, in billion rupiah. Companion: @tbl-cost-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.9
+f_cost_year()
+```
+
+```{r}
+#| label: tbl-cost-year
+#| tbl-cap: "Verified amount of hospital claims per year, in the sample and as a national projection"
+t_cost_year()
+```
+
+*Note.* The amount is not summed across years. Raw in-sample amount in billion rupiah, national projection weighted by PSTV15. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**Inpatient claims carry nearly all the amount.** Over the decade, inpatient claims total IDR `r N$cost_inp$text` billion and outpatient claims total IDR `r N$cost_out$text` billion, with mean claim amounts of IDR `r N$mean_inp$text` for inpatient care and IDR `r N$mean_out$text` for outpatient care (@fig-cost-setting). Inpatient claims account for `r N$inp_share$text` of the 2024 amount.
+
+```{r}
+#| label: fig-cost-setting
+#| fig-cap: !expr 'paste0("**Inpatient claims carry IDR ", N$cost_inp$text, " billion over the decade and outpatient claims IDR ", N$cost_out$text, " billion.** Verified amount of hospital claims by setting, 2015 to 2024, weighted, in billion rupiah. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.1
+f_cost_setting()
+```
+
+**Adults carry four-fifths of the amount, and the mean amount of a claim is highest among adults aged 60 years and older.** Adults aged 18 to 59 years account for IDR `r N$cage_1859$text` billion and adults aged 60 years and older for IDR `r N$cage_60$text` billion, together `r N$cage_share$text` of the amount, with a mean claim amount of IDR `r N$mean_60$text` in the older group (@fig-cost-age). Unspecified pneumonia accounts for IDR `r N$cgrp_j18$text` billion (`r N$cgrp_j18_share$text` of the amount for claims with a diagnostic group), pneumonia with a named pathogen or type for IDR `r N$cgrp_spec$text` billion and other lower respiratory infection for IDR `r N$cgrp_lri$text` billion (@fig-cost-group). The mean claim amount is highest for pneumonia with a named pathogen or type (IDR `r N$mean_spec$text`).
+
+```{r}
+#| label: fig-cost-age
+#| fig-cap: !expr 'paste0("**Adults aged 18 to 59 years and aged 60 years and older carry ", N$cage_share$text, " of the verified amount.** Verified amount of hospital claims by age at the claim, 2015 to 2024, weighted, in billion rupiah. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.5
+f_cost_age()
+```
+
+```{r}
+#| label: fig-cost-group
+#| fig-cap: !expr 'paste0("**Unspecified pneumonia carries IDR ", N$cgrp_j18$text, " billion, ", N$cgrp_j18_share$text, " of the amount.** Verified amount of hospital claims with a diagnostic group, 2015 to 2024, weighted, in billion rupiah. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.1
+f_cost_group()
+```
+
+### Costly casemix groups and concentration {#sec-rq7-concentration}
+
+**A mild simple pneumonia group carries the largest amount, and long-term mechanical ventilation groups carry a large amount with few claims.** The casemix group for mild simple pneumonia and whooping cough accounts for IDR `r N$cbg1$text` billion across `r N$cbg1_n$text` claims. The long-term mechanical ventilation without tracheostomy group totals IDR `r N$cbg2$text` billion across `r N$cbg2_n$text` claims, averaging IDR `r N$cbg2_mean$text` per claim (@tbl-cbg). The table lists the casemix groups of the claims of the patients, and part of the groups describe other conditions that the patients carry, as the groups for acute myocardial infarction and dialysis show.
+
+```{r}
+#| label: tbl-cbg
+#| tbl-cap: "The 15 casemix groups with the highest verified amount"
+t_cbg()
+```
+
+*Note.* Hospital claims of the patients in the sample; the amount is weighted, in billion rupiah, and the mean amount per claim in rupiah. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**Patients with the largest amounts carry a large share.** The highest 1% of patients by total verified amount account for `r N$par1$text` of the total, the highest 5% for `r N$par5$text`, the highest 10% for `r N$par10$text` and the highest 20% for `r N$par20$text` (@fig-pareto).
+
+```{r}
+#| label: fig-pareto
+#| fig-cap: !expr 'paste0("**The highest 10% of patients by total verified amount carry ", N$par10$text, " of the total amount.** Share of the weighted total verified amount carried by the highest 1%, 5%, 10% and 20% of patients, ranked by total amount. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.1
+f_pareto()
+```
+
+## RQ8: Is use unequal across segments, provinces and islands? {#sec-rq8}
+
+### Representation and membership segment {#sec-rq8-segment}
+
+**Patients are over-represented in the segments of wage earners, self-paying members and non-workers, and under-represented in the two subsidised segments.** Wage earners (PPU) account for `r N$seg_ppu_p$text` of patients and `r N$seg_ppu_m$text` of members, a representation index of `r N$repr_ppu$text`. The subsidised segment financed by the national budget accounts for `r N$seg_apbn_p$text` of patients and `r N$seg_apbn_m$text` of members (index `r N$repr_apbn$text`), while the segment financed by local budgets accounts for `r N$seg_apbd_p$text` of patients and `r N$seg_apbd_m$text` of members (index `r N$repr_apbd$text`) (@tbl-repr). Compared with members, patients are more often in class II and class I care and less often in class III.
+
+```{r}
+#| label: tbl-repr
+#| tbl-cap: "Representation index of the patients against the members of JKN"
+t_repr()
+```
+
+*Note.* An index above 1 indicates over-representation among patients. Percentages are shares of weighted unique patients and weighted members. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+**The served rate of the subsidised segments is less than half the served rate of the other segments.** Over the decade, the served rate per 1,000 members is `r N$seg_pbpu$text` among self-paying members, `r N$seg_bp$text` among non-workers and `r N$seg_ppu_r$text` among wage earners, against `r N$seg_apbd$text` in the segment financed by local budgets and `r N$seg_apbn$text` in the segment financed by the national budget (@fig-ses). The self-paying segment's rate is `r N$seg_ratio$text` times the rate of the segment financed by the national budget. The inpatient rate per 100,000 members shows a wider gap, at `r N$segi_bp$text` among non-workers against `r N$segi_apbn$text` in the segment financed by the national budget, a ratio of `r N$segi_ratio$text` (@fig-ses-inp). The gap is an association with membership segment and does not separate need from access, because the segments differ in age, income and exposure.
+
+```{r}
+#| label: fig-ses
+#| fig-cap: !expr 'paste0("**The served rate was ", N$seg_pbpu$text, " per 1,000 members among self-paying members and ", N$seg_apbn$text, " in the national-budget subsidised segment.** Cumulative patients served in 2015 to 2024 per 1,000 people enrolled in the segment at any time in 2015 to 2024, weighted; PBI, contribution-assisted segments. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.5
+f_ses()
+```
+
+```{r}
+#| label: fig-ses-inp
+#| fig-cap: !expr 'paste0("**The inpatient rate per 100,000 members was ", N$segi_bp$text, " among non-workers and ", N$segi_apbn$text, " in the national-budget subsidised segment.** Cumulative inpatients in 2015 to 2024 per 100,000 people enrolled in the segment at any time in 2015 to 2024, weighted. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.5
+f_ses_inp()
+```
+
+### Provinces and islands {#sec-rq8-geo}
+
+**The served rate ranges from `r N$prov_low$text` per 100,000 enrolled in `r N$prov_low_name$text` to `r N$prov_high$text` in `r N$prov_high_name$text`.** The highest rates are in `r N$prov_top3$text`, and the 12 provinces with the lowest rates include `r N$des_mp$text` of Maluku-Papua (@fig-prov; @fig-deserts). By island, the rate is `r N$isl_sum$text` per 100,000 in Sumatra, `r N$isl_java$text` in Java, `r N$isl_sul$text` in Sulawesi, `r N$isl_kal$text` in Kalimantan, `r N$isl_bn$text` in Bali-Nusra and `r N$isl_mp$text` in Maluku-Papua (@fig-island). Maluku-Papua accounts for `r N$mp_member$text` of members and `r N$mp_patient$text` of patients, an index of `r N$repr_mp$text` (@tbl-repr).
+
+```{r}
+#| label: fig-prov
+#| fig-cap: !expr 'paste0("**The served rate in the twenty provinces with the highest rate ranges from ", N$prov20_low$text, " to ", N$prov_high$text, " per 100,000 people enrolled.** Cumulative patients served in 2015 to 2024 per 100,000 people enrolled in the province at any time in 2015 to 2024, weighted; ten-year cumulative proportion. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 6
+f_prov()
+```
+
+```{r}
+#| label: fig-island
+#| fig-cap: !expr 'paste0("**The served rate is lowest in Maluku-Papua, at ", N$isl_mp$text, " per 100,000 people enrolled, against ", N$isl_sum$text, " in Sumatra.** Cumulative patients served in 2015 to 2024 per 100,000 people enrolled on the island at any time in 2015 to 2024, weighted; the unknown group holds members without a valid province. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.1
+f_island()
+```
+
+```{r}
+#| label: fig-map
+#| fig-cap: !expr 'paste0("**Map of the served rate per 100,000 people enrolled by province, 2015 to 2024.** A darker colour marks a higher rate. The map accompanies @fig-prov and uses the boundaries of the province dissolved from the districts. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.2
+f_map()
+```
+
+**The lowest served rates mark where fewer people are served for each member, and the served rate is a proxy of access and not an incidence.** The twelve provinces with the lowest rate have `r N$des_low$text` to `r N$des_high$text` patients per 1,000 enrolled, and the best province has `r N$des_ratio_max$text` times the rate of the lowest (@tbl-deserts; @fig-deserts). A low rate may also reflect a younger population, care sought outside JKN or a lower need, and claims cannot separate the explanations.
+
+```{r}
+#| label: fig-deserts
+#| fig-cap: !expr 'paste0("**The twelve provinces with the lowest served rate have ", N$des_low$text, " to ", N$des_high$text, " patients per 1,000 enrolled.** Cumulative patients served in 2015 to 2024 per 1,000 people enrolled in the province at any time in 2015 to 2024; the parentheses give the ratio of the best province to the province. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4
+f_deserts()
+```
+
+```{r}
+#| label: tbl-deserts
+#| tbl-cap: "The twelve provinces with the lowest served rate"
+t_deserts()
+```
+
+*Note.* Numerator: patients served in 2015 to 2024; denominator: people enrolled in the province at any time in 2015 to 2024 (sample membership), a ten-year cumulative proportion; ratio: best province divided by the province. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.

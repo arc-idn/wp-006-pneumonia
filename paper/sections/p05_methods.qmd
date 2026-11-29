@@ -1,0 +1,43 @@
+# Methods {#sec-methods}
+
+## Unit of analysis, weighting and denominators {#sec-weights}
+
+The analysis is descriptive. Every population figure is weighted by PSTV15, the weight of the regular sample, which projects patients, claims and deaths to the national level. Each patient receives one weight, the highest among the patient's contacts. Counts in the sample are labelled as sample counts. Each exhibit caption gives the unit, with unique patients for burden, age, geography and equity, visits or claims for service use and cost, and inpatient episodes for stay, case fatality and readmission.
+
+The measures use different denominators. The served rate per 100,000 members divides the weighted patients in a year by the DJSN count of JKN members for the same year. The paper reports the rate for 2015 to 2023 and omits 2024 because DJSN gave no dated total for 2024. The served rate by province, island and segment divides the weighted patients from 2015 to 2024 by the weighted people enrolled in the group at any time from 2015 to 2024. The ten-year served rate is a cumulative proportion. The representation index divides the share of patients in a group by the share of members in the same group.
+
+## Outcomes {#sec-outcomes}
+
+The analysis describes service use by care level (primary care, hospital outpatient and hospital inpatient), the number of patients seen at each level, inpatient length of stay, hospital class and ownership, emergency-department entry, and referral. Referral is measured in three ways: the link to a primary-care referral on a hospital claim (field FKP02), the referring facility type on an admission (field FKL28), and the location of the referring facility relative to the admitting facility. The membership file provides the match between the registered primary-care facility and the member's home by province and district.
+
+The analysis measures severity using the severity level of the casemix group on an inpatient claim (field FKL23, codes 2 to 4 for mild, moderate and severe) and an intensive-care marker in the casemix group name. The marker gives a lower bound because intensive care is not always coded in the group. Death in hospital is recorded when the discharge status is deceased (FKL14 equal to 3). Case fatality is the share of inpatient episodes with pneumonia that end in death in hospital. Readmission within 30 days means a pneumonia admission 0 to 30 days after the discharge of the same patient's previous pneumonia admission. The analysis identifies conditions from the admission and secondary diagnoses on every hospital claim for each patient and counts conditions without weights.
+
+## Cost on the verified amount {#sec-cost-basis}
+
+Cost is the amount verified by BPJS Kesehatan for the claim (field FKL48), in rupiah and above zero. The analysis sums the amount, weighted by PSTV15, over hospital claims meeting the case definition. The amount covers the hospital claim and excludes capitation paid to primary-care facilities and drugs dispensed outside hospital claims. The analysis sums annual totals across years into a cumulative figure only where stated. For the concentration of spending, the analysis ranks patients by total verified amount and reports the share of the total held by the highest 1%, 5%, 10% and 20% of patients.
+
+## Equity measures {#sec-equity-methods}
+
+The analysis describes equity in three ways: the representation index of patients against JKN members by age, membership segment, class of care and island; the served rate by membership segment, province and island; and the 12 provinces with the lowest served rate. A low served rate means fewer people served per member in the province or segment. The served rate describes use, not need. A province with a younger population or fewer older adults has a different expected rate. The paper tests no differences and computes no confidence interval.
+
+## Inference and assumptions {#sec-assumptions}
+
+The paper tests the hypotheses of @sec-framework through descriptive analysis. @tbl-assumptions lists the assumptions for interpreting the results and explains what each implies.
+
+```{r}
+#| label: tbl-assumptions
+#| tbl-cap: "Assumptions and what each implies for the reading of the results"
+tab(data.frame(
+  Assumption = c("A patient has a case code on a claim", "The weight of the regular sample projects the sample to JKN", "The diagnosis of a claim is the first filled field among four",
+                 "The verified amount is the cost of the claim", "A pneumonia admission 0 to 30 days after a discharge is a readmission", "Recorded conditions are the conditions of the patient"),
+  `What the assumption implies` = c(
+    "A patient with a code on a claim may not have had pneumonia, and a patient without a code is absent; the count is the count of coded patients",
+    "National figures rest on the weights of the sample, with an effective sample size far below the number of patients, so the figures carry wide uncertainty that the paper does not quantify",
+    "The code of a claim does not change with the order of FKL16 and FKL17A, and the first filled field is not always the main reason for the admission",
+    "The cost excludes primary care, drugs outside hospital claims and costs borne by the patient",
+    "A planned return or a transfer to another hospital may be counted as a readmission",
+    "A condition not coded in the admission or secondary diagnosis is not recorded, so the shares are lower bounds"),
+  check.names = FALSE))
+```
+
+*Note.* The order of diagnosis fields follows the thematic standard of JKN analyses. The alternative order (FKL15A, FKL17A, FKL16, FKL18) gives the same code for every claim. *Source:* this study.

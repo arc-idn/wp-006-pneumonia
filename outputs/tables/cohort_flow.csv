@@ -1,0 +1,7 @@
+"Stage","Unique patients (sample)"
+"Regular sample members (population denominator)",2590751
+"Ever >=1 FKRTL claim (any)",976214
+"Pneumonia/LRTI patients at FKRTL (J12-J22)",83295
+"Pneumonia/LRTI patients at FKTP (FKP15)",61898
+"Patients with a pneumonia/LRTI admission",54368
+"Analytic cohort (FKTP + FKRTL combined)",130987

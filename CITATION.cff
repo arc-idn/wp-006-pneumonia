@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Pneumonia in Indonesia’s National Health Insurance, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/6/"
+repository-code: "https://github.com/arc-idn/wp-006-pneumonia"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Infectious Disease"
+abstract: "Pneumonia and other lower respiratory infections are a leading cause of death in young children and older adults. Indonesia accounts for a large share of the childhood burden (GBD 2016 Lower Respiratory Infections Collaborators, 2018; McAllister et al., 2019). The national insurance scheme, Jaminan Kesehatan Nasional (JKN), pays for hospital care and primary-care capitation around pneumonia. Little is known from JKN claims about the number of people served for pneumonia, patient characteristics, care used, the severity and outcome of hospital care, cost or equality of use. The study used eight research questions to describe pneumonia and acute lower respiratory infection in JKN claims from 2015 to 2024."
+keywords:
+  - "JKN Services"
+  - "pneumonia"
+  - "lower respiratory infection"
+  - "inpatient cost"
+  - "JKN"
+  - "utilisation"
+preferred-citation:
+  type: report
+  title: "Pneumonia in Indonesia’s National Health Insurance, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Infectious Disease"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "6"
+  volume: 1
+  issue: "2"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/6/"
+  license: CC-BY-4.0

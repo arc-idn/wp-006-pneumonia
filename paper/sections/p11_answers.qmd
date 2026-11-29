@@ -1,0 +1,17 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1. How many people did JKN serve each year, and how did the number change?** The weighted number of patients served rose from `r N$y15$text` in 2015 to `r N$y24$text` in 2024 with a fall to `r N$y21$text` in 2021. The rate per 100,000 members was `r N$rate15$text` in 2015 and `r N$rate23$text` in 2023.
+
+**RQ2. Who are the patients?** Adults aged 18 to 59 years account for `r N$age_1859$text` of patients. Children younger than five years (`r N$u5_share$text` of patients) and adults aged 60 years and older (`r N$age_60$text`) are over-represented relative to members. Males account for `r N$male_pat$text` of patients. The unspecified pneumonia group accounts for `r N$grp_j18$text` of patients.
+
+**RQ3. What do the claims say about cause and prevention?** Claims name no pathogen for almost every patient: the code J18 is `r N$j18_24$text` of the hospital claims of 2024. The community surveys asked two different questions and reported `r N$rk18$text` in 2018 and `r N$rk23$text` in 2023. DPT-Hib3 coverage was `r N$dpt23$text` in 2023.
+
+**RQ4. Which services do patients use?** Of the patients, `r N$cov_fkrtl$text` appear in hospital claims only, `r N$cov_fktp$text` in primary-care claims only and `r N$cov_both$text` at both levels. About `r N$ref_2024$text` of hospital claims in 2024 carry a primary-care referral link, and for `r N$refg_same$text` of admissions with a known origin, the referring facility is in the admitting hospital's district.
+
+**RQ5. How severe is hospital care, and how many patients die or return?** The median stay is `r N$los_med$text` days. Case fatality in hospital is `r N$cfr$text`, from `r N$cfr_14$text` among children aged 1 to 4 years to `r N$cfr_60$text` among adults aged 60 years and older. Of the admissions, `r N$readm_per_adm$text` were followed by a pneumonia admission within 30 days.
+
+**RQ6. Which other conditions are recorded?** Among patients with a hospital claim, `r N$cm_ht$text` had hypertension recorded, `r N$cm_copd$text` chronic obstructive pulmonary disease, `r N$cm_tb$text` tuberculosis and `r N$cm_dm$text` diabetes. Among patients with a coded diagnosis field, `r N$cc_0$text` have none of five chronic condition groups recorded.
+
+**RQ7. What does pneumonia care cost JKN?** In 2024, the verified amount of hospital claims was IDR `r N$cost24_tn$text` trillion, with `r N$inp_share$text` in inpatient claims. The highest 10% of patients carry `r N$par10$text` of the amount.
+
+**RQ8. Is use unequal?** Yes, on the served rate: `r N$seg_apbn$text` per 1,000 members in the national-budget subsidised segment against `r N$seg_pbpu$text` among self-paying members, and `r N$isl_mp$text` per 100,000 in Maluku-Papua against `r N$isl_sum$text` in Sumatra. The claims describe use of services and cannot separate need from access.

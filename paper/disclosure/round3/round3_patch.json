@@ -1,0 +1,144 @@
+{
+"paper": 6,
+"figures": 35,
+"figure_edits": {
+"13": [
+[
+"#6B7280;' />\n<rect x='354.21' y='114.17' width='",
+"' height='47.40' style='stroke-width: 1.07; stro",
+"136.060",
+128
+],
+[
+"utt; stroke-linejoin: miter; fill: #C9A04F;' />\n",
+"<text x='506.40' y='61.92' style='font-size: 8.5",
+"",
+512
+],
+[
+"st='spacingAndGlyphs'>6,538,647</text>\n<text x='",
+"' y='140.92' style='font-size: 8.54px;fill: #1F5",
+"492.18",
+128
+],
+[
+"ze: 8.54px;fill: #1F5E6B; font-family: \"Arial\";'",
+"</g>\n<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMH",
+">5,919,919</text>\n",
+512
+],
+[
+"stroke-width: 0.75; stroke-linecap: square;' />\n",
+"<text x='349.28' y='141.45' text-anchor='end' st",
+"",
+512
+],
+[
+"tyle='font-size: 10.00px; font-family: \"Arial\";'",
+"</text>\n<text x='349.28' y='62.44' text-anchor='",
+">Public or other",
+128
+]
+],
+"15": [
+[
+"ct x='133.70' y='191.92' width='0.072' height='23.29' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #1F5E6B;' />\n",
+"<text x='515.18' y='30.40' style='font-size: 9.10px;fill: #1F5E6B; font-family: \"Arial\";' textLength='25.80px' lengthAdjust='spacingAndGlyphs'>85.6%</text>\n<tex",
+"",
+1024
+],
+[
+"px' lengthAdjust='spacingAndGlyphs'>0.0%</text>\n",
+"</g>\n<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMH",
+"",
+1024
+],
+[
+"stroke-width: 0.75; stroke-linecap: square;' />\n",
+"<text x='128.32' y='207.50' text-anchor='end' st",
+"",
+512
+]
+]
+},
+"text_edits": [
+[
+"lass=\"quarto-xref\">Table 4</a>). The cohort has ",
+" hospital claims and 110,892 primary-care claims",
+"more than 163,000",
+128
+],
+[
+"nnual DJSN total.</p>\n<p>Fourth, sample weights ",
+" The effective sample size for patients is 24,58",
+"have a median of 31.4 and a long upper tail.",
+128
+],
+[
+"ownership of the hospital (right), in millions. ",
+"Source: BPJS Kesehatan Sample Data, regular samp",
+"Claims at hospitals of other ownership, fewer than 10 in the sample, are counted with public hospitals. ",
+128
+],
+[
+"ownership of the hospital (right), in millions. ",
+"Source: BPJS Kesehatan Sample Data, regular samp",
+"Claims at hospitals of other ownership, fewer than 10 in the sample, are counted with public hospitals. ",
+128
+],
+[
+"for 85.6% of the admissions with a referrer. The",
+" most frequent types of the referring facility f",
+"",
+128
+],
+[
+" of the admissions with a referrer.</strong> The",
+" most frequent types of the referring facility f",
+"",
+128
+],
+[
+"t-weight: bold\" scope=\"col\">Hospital class</th>\n",
+"<th id=\"mean_los\" class=\"gt_col_heading gt_colum",
+"",
+512
+],
+[
+"_left\" headers=\"kelas_rs\">Class C hospital</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"mean_los\">4",
+"",
+128
+],
+[
+"td class=\"gt_row gt_right\" headers=\"median_los\">4.0</td>\n</tr>\n<tr class=\"even\">\n<td class=\"gt_row gt_left gt_striped\" headers=\"kelas_rs\">Class B hospital</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"mean_los\">5.6</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"median_los\">4.0</td>\n</tr>\n<tr class=\"odd\">\n<",
+"",
+256
+],
+[
+"_left\" headers=\"kelas_rs\">Class D hospital</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"mean_los\">3",
+"",
+128
+],
+[
+"td class=\"gt_row gt_right\" headers=\"median_los\">3.0</td>\n</tr>\n<tr class=\"even\">\n<td class=\"gt_row gt_left gt_striped\" headers=\"kelas_rs\">Class A hospital</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"mean_los\">10.3</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"median_los\">7.0</td>\n</tr>\n<tr class=\"odd\">\n",
+"",
+256
+],
+[
+"aders=\"kelas_rs\">Special or other hospital</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"mean_los\">5",
+"",
+128
+],
+[
+" Inpatient episodes with pneumonia in the sample",
+"; stay in days. Class A hospitals are the larges",
+" with a stay of 0 to 365 days",
+128
+]
+]
+}

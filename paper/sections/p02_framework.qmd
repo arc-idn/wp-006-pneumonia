@@ -1,0 +1,55 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+A person with pneumonia appears in claims only when a covered service is used and coded (@fig-framework). Claims therefore reflect four factors: how many people with pneumonia reach a facility and use JKN, the services patients use, how facilities code and bill services, and what lies outside claims altogether. The hypotheses below state the patterns expected in claims if the care pathway of @sec-intro plausibly describes care, and name where each pattern would appear (@tbl-hypotheses). The hypotheses were written after the analysis produced the first tables, to organise the eight research questions. The hypotheses are not pre-registered. Descriptive analysis tests each hypothesis without estimation.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**Conceptual framework: the care pathway of a person with pneumonia in JKN, what claims record at each step and what lies outside claims.** The diagram is conceptual and no arrow was estimated. The upper row is the care pathway, the dashed lines lead to what claims record at the step, and the hypotheses H1 to H7 above each step are stated in @tbl-hypotheses. Sources: framework developed for this paper from the literature cited in @sec-intro."
+#| fig-width: 8
+#| fig-height: 5
+f_framework()
+```
+
+**The number served moves with service use (H1).** Claims capture only patients who reach a claim-filing facility, so the recorded number of patients falls when services are disrupted. The number served is expected to fall in 2020 and 2021, when the pandemic disrupted services, as the number of patients using cardiovascular care fell in the same period [@nugraheni2023]. The number served is expected to recover afterwards. Comparisons across years need the regular sample because the sample is drawn from all members and carries a weight for each member.
+
+**Two age groups carry the burden (H2).** Pneumonia in children younger than five years and older adults should give each group a larger share among patients than among JKN members [@mcallister2019; @torres2013]. Working-age adults, the largest group of members, should be under-represented. Hospital admission should be most frequent at the two extremes of age.
+
+**Claims cannot name the cause (H3).** Hospitals rarely identify a pathogen [@jain2015]. The unspecified code J18 should therefore dominate diagnoses, and codes for pneumococcal, *Haemophilus influenzae* or viral pneumonia should be rare. Claims should not show the fraction of pneumonia preventable by vaccination. The community surveys and claims count different things, so the levels of pneumonia should differ between the two sources.
+
+**Care runs across two levels (H4).** Primary care sees most mild illness and hospitals see severe illness, so most patients should appear at one level only, while a minority should appear at both. Some hospital admissions should follow referral from primary care, and referral should remain within the district.
+
+**Severity and death rise with age and with other conditions (H5).** Hospital stay should lengthen with hospital class. Case fatality in hospital should be highest among older adults and lowest among children [@ramirez2017]. Chronic respiratory, cardiovascular and metabolic conditions should be common among patients [@torres2013]. A visible share of pneumonia admissions should be followed by a pneumonia admission within 30 days. The share is a lower bound for readmission of any cause. A study of Medicare beneficiaries reported readmission of any cause at 18.3% [@dharmarajan2013].
+
+**Cost is concentrated (H6).** The verified amount of a hospital claim is a hospital cost. Nearly all the cost should come from inpatient episodes, while a small share of patients should account for a large share of the amount, as in other health spending [@berk2001].
+
+**Use is unequal (H7).** If access follows formal enrolment and ability to pay, the served rate per member should be lower in subsidised segments and outside Java [@hart1971; @titaley2020]. A different served rate may also reflect different levels of need. Claims cannot separate need from access.
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, expected patterns in claims, and where each would appear in the data available now and in data not yet available"
+tab(data.frame(
+  Hypothesis = c("H1. The number served moves with service use", "H2. Two age groups carry the burden", "H3. Claims cannot name the cause",
+                 "H4. Care runs across two levels", "H5. Severity and death rise with age and with other conditions", "H6. Cost is concentrated", "H7. Use is unequal"),
+  `Expected pattern in claims` = c(
+    "A fall in 2020 and 2021 in the regular sample, and a recovery afterwards",
+    "A larger share of children younger than five years and of adults aged 60 years and older among the patients than among the members; the most admissions at both extremes of age",
+    "The unspecified code J18 dominates; pneumococcal, Haemophilus influenzae and viral codes are rare; community surveys show a level of pneumonia different from the claims",
+    "Most patients in one level only; part of the hospital claims with a referral link; referral inside the district",
+    "Longer stays in higher classes of hospital; the highest case fatality in older adults; chronic conditions common; a visible share of admissions followed by a pneumonia admission within 30 days",
+    "Inpatient episodes carry nearly all the cost; a small share of patients carries a large share of the amount",
+    "Lower served rates in subsidised segments and outside Java"),
+  `Where it appears in the data available now` = c(
+    "@sec-rq1 (patients per year)", "@sec-rq2 (age, representation), @sec-rq5 (admission)", "@sec-rq3 (codes, community surveys)",
+    "@sec-rq4 (coverage, referral)", "@sec-rq5 (stay, case fatality, readmission), @sec-rq6 (conditions)", "@sec-rq7 (cost by setting, concentration)", "@sec-rq8 (representation, served rate)"),
+  `Data not yet available that would show it` = c(
+    "Counts of facility visits for all causes, to separate pneumonia from general use",
+    "Population counts by age and province, to give rates by age",
+    "Results of imaging and culture; vaccination status of each patient",
+    "Facility of first care seeking, including private providers outside JKN",
+    "Severity at presentation; outcome after discharge; deaths outside hospital",
+    "Drug and diagnostic spending outside hospital claims",
+    "Household wealth; community prevalence by province and membership segment"),
+  check.names = FALSE))
+```
+
+*Note.* H1 to H7 follow the order of the care pathway in @fig-framework. The framework was developed for the paper using the sources cited in the text. *Source:* this study.

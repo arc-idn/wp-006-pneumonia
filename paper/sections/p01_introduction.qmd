@@ -1,0 +1,54 @@
+# Introduction {#sec-intro}
+
+## Pneumonia and lower respiratory infection in Indonesia {#sec-intro-burden}
+
+Lower respiratory infections remain a leading cause of death among young children and older adults. Indonesia accounts for a large share of the childhood burden. Worldwide, lower respiratory infections caused `r N$gbd_deaths$text` deaths in 2016. Of the deaths, `r N$gbd_u5$text` were among children younger than five years and `r N$gbd_70$text` among adults older than 70 years. *Streptococcus pneumoniae* was the leading cause of lower respiratory infection and caused more deaths than all other pathogens combined [@gbd2018lri]. In 2015, Indonesia and four other countries together accounted for more than `r N$mca_share$text` of the world's cases of clinical pneumonia in children younger than five years [@mcallister2019]. A review of European studies reported community-acquired pneumonia incidence of `r N$torres_inc$text` per 1,000 person-years among adults aged 65 years and older. Chronic respiratory, cardiovascular, cerebrovascular and kidney disease each raised the risk two to four times [@torres2013].
+
+Pneumonia affects young children and older adults, both served by a health insurance scheme. Wasting was the leading risk factor for death from lower respiratory infection in young children and accounted for `r N$gbd_wasting$text` of the deaths in 2016 [@gbd2018lri]. A meta-analysis found an odds ratio of `r N$dherani_or$text` for pneumonia among children younger than five years in households cooking with unprocessed solid fuel [@dherani2008]. Older adults arrive at hospital with other chronic conditions and face a higher risk of death. The World Health Organization and the United Nations Children's Fund set a goal to end preventable child deaths from pneumonia by 2025 through combined prevention and treatment [@gappd2013].
+
+## The national insurance scheme and the claims recorded {#sec-intro-jkn}
+
+The national insurance scheme, *Jaminan Kesehatan Nasional* (JKN), pays for hospital care and primary-care facility capitation as Indonesia's route to universal health coverage [@agustina2019]. The National Social Security Council (DJSN) counted `r N$members_2023$text` members in 2023. JKN claims record each contact for pneumonia filed for payment by a primary-care facility (*Fasilitas Kesehatan Tingkat Pertama*, FKTP) or a hospital (*Fasilitas Kesehatan Rujukan Tingkat Lanjut*, FKRTL). BPJS Kesehatan administers JKN and releases claims from a sample of members. The sample describes service use across regions, but socioeconomic information is limited and diagnostic data vary in quality [@fatimah2025].
+
+Claims show who reached a claim-filing facility, the service used, the diagnosis the facility recorded and the amount paid to the hospital. Claims do not show chest imaging, laboratory results, the pathogen, severity at presentation or outcomes after discharge. Claims exclude children and adults with pneumonia who had no facility contact. The paper therefore describes the population served by JKN, not the burden of pneumonia in the community. Two national surveys, the Basic Health Research of 2018 and the Indonesia Health Survey of 2023, provide a community reference [@riskesdas2018; @ski2023].
+
+## Prevention, access and the quality of hospital care {#sec-intro-care}
+
+Prevention, access to care and hospital care quality shape what claims can show. Before the introduction of the 13-valent pneumococcal conjugate vaccine, pneumococcal carriage was `r N$safari_carr$text` among children younger than five years in two Indonesian districts surveyed in 2017 [@safari2024]. A vaccine-probe trial in Lombok found the vaccine against *Haemophilus influenzae* type b did not prevent the great majority of clinical pneumonia. The trial nevertheless recorded a high incidence of meningitis and pneumonia caused by the bacterium [@gessner2005]. The Demographic and Health Surveys of 2012 and 2017 showed no medical care for about `r N$titaley_nocare$text` of children younger than five years with respiratory symptoms. The odds of receiving care rose in richer households [@titaley2020]. Studies also associate admissions for conditions manageable in primary care with primary-care accessibility [@rosano2013].
+
+Studies elsewhere provide a reference for hospital outcomes. A United States study of adults hospitalised with community-acquired pneumonia recorded mortality of `r N$ramirez_mort$text` during hospitalisation [@ramirez2017]. Among Medicare beneficiaries, `r N$dharm_readm$text` of patients hospitalised for pneumonia were readmitted within 30 days for any cause [@dharmarajan2013]. In a cohort of hospitalised adults tested thoroughly for pathogens, a cause was found in only `r N$jain_path$text` of patients with radiographic pneumonia [@jain2015]. Hospital records therefore usually contain a diagnosis code without a pathogen.
+
+## Research questions {#sec-rq}
+
+The paper asks eight research questions (@tbl-rq). The first two describe the population served and patient characteristics. The third examines what claims say about cause and prevention, with the community surveys as a reference. The fourth and fifth describe the services patients use and the severity and outcome of hospital care. The sixth covers conditions recorded with pneumonia, the seventh covers cost, and the eighth covers inequality of use across membership segments, provinces and islands. @sec-framework explains what each question should show in claims and why.
+
+```{r}
+#| label: tbl-rq
+#| tbl-cap: "Research questions and the evidence used for each"
+rq <- data.frame(
+  RQ = paste0("RQ", 1:8),
+  `Research question` = c(
+    "How many people with pneumonia or lower respiratory infection did JKN serve each year in 2015-2024, and how did the number change?",
+    "Who are the patients: age, sex, membership segment, island and diagnostic group?",
+    "What do the claims say about the cause and the prevention of pneumonia, and how do they compare with the community surveys?",
+    "Which services do patients use: primary care, hospital outpatient care and inpatient care, and how do patients reach the hospital?",
+    "How severe is the hospital care, and how many patients die in hospital or return within 30 days?",
+    "Which other conditions are recorded together with pneumonia, and how many does a patient carry?",
+    "What does pneumonia care cost JKN, and which patients and services account for the cost?",
+    "Is use unequal across membership segments, provinces and islands?"),
+  `Evidence in Chapter 5` = c(
+    "@sec-rq1: patients per year, rate per 100,000 members",
+    "@sec-rq2: age, sex, diagnostic groups, comparison with the members of JKN",
+    "@sec-rq3: diagnostic codes, vaccine-preventable markers, community prevalence, immunisation",
+    "@sec-rq4: visits by level of care, coverage of the two levels, referral, registration near home",
+    "@sec-rq5: length of stay, severity, emergency entry, intensive care, case fatality, readmission",
+    "@sec-rq6: conditions in hospital claims, number of conditions per patient",
+    "@sec-rq7: verified amount by year, setting, age and group, INA-CBG groups, concentration",
+    "@sec-rq8: representation, served rate by segment, province and island, service deserts"),
+  check.names = FALSE)
+tab(rq)
+```
+
+*Note.* FKTP denotes primary care, FKRTL hospital, and INA-CBG the casemix groups used to pay hospitals. *Source:* this study.
+
+All population figures are weighted national projections from the sample, using PSTV15 as the sample weight. Labels identify counts of patients, claims and deaths in the sample. The paper describes the population served by JKN. The data exclude children and adults without a diagnosis, treated outside JKN or never reaching a claim-filing facility.

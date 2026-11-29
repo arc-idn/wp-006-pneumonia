@@ -1,0 +1,66 @@
+# Appendix {.unnumbered}
+
+## A.1 Corrections of this edition {.unnumbered #sec-app-corrections}
+
+The recorded shares of conditions differ from the earlier edition, and four statements are restated. @tbl-corrections gives the figure or the statement in the earlier edition and in this edition.
+
+```{r}
+#| label: tbl-corrections
+#| tbl-cap: "Figures and statements that changed in this edition against the earlier edition"
+tab(data.frame(
+  Item = c("Share of patients with a hospital claim with hypertension recorded", "Chronic obstructive pulmonary disease", "Tuberculosis", "Diabetes",
+           "Heart failure", "Ischaemic heart disease", "Asthma", "Chronic kidney disease", "Stroke", "Malnutrition",
+           "Pneumonia readmission within 30 days", "Link of a hospital claim to a primary-care referral", "Patients of JKN set against the survey count of 2023", "Names of diagnoses and vaccine markers"),
+  `Earlier edition` = c(N$old_ht$text, N$old_copd$text, N$old_tb$text, N$old_dm$text, N$old_hf$text, N$old_ihd$text, N$old_asthma$text, N$old_ckd$text, N$old_stroke$text, N$old_malnut$text,
+                        paste0(N$readm$text, " of admission sequences"), "Recorded from about 2018 to 2023", paste0(N$y24$text, " patients of 2024"), "Indonesian names in the table of diagnoses and the chart of vaccine markers"),
+  `This edition` = c(N$cm_ht$text, N$cm_copd$text, N$cm_tb$text, N$cm_dm$text, N$cm_hf$text, N$cm_ihd$text, N$cm_asthma$text, N$cm_ckd$text, N$cm_stroke$text, N$cm_malnut$text,
+                     paste0(N$readm$text, " of repeat admissions; ", N$readm_per_adm$text, " of all admissions"), paste0("Recorded from 2018 and still ", N$ref_2024$text, " in 2024"), paste0(N$served23$text, " patients of 2023, the year of the survey"), "English names"),
+  check.names = FALSE))
+```
+
+*Note.* The earlier shares divided the patients with a condition by all patients, primary-care-only patients included, and this edition divides by the `r N$n_hosp$text` patients with a hospital claim, the only patients in whom a condition can be recorded; the counts of patients are unchanged. The readmission count is unchanged; the base of the share is stated as repeat admissions, and the share of all admissions is added. *Source:* this study.
+
+## A.2 Where the exhibits of the earlier edition went {.unnumbered #sec-app-map}
+
+Every exhibit of the earlier edition appears in this edition, and @tbl-exhibit-map gives the place of each exhibit. The numbers behind each exhibit are in the folder `outputs/tables/` and in the companion workbook.
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of the earlier edition and where each is in this edition"
+em <- read.csv("data/exhibit_map.csv", stringsAsFactors = FALSE)
+ref <- function(x) vapply(strsplit(x, " and ", fixed = TRUE), function(p) paste(ifelse(grepl("^(fig|tbl|sec)-", p), paste0("@", p), p), collapse = " and "), "")
+tab(data.frame(`Exhibit of the earlier edition` = em$title, `This edition` = ref(em$edition5_label), check.names = FALSE))
+```
+
+*Note.* The framework figure and the tables of research questions, hypotheses, sources, measures, assumptions, data required, corrections, code map and revision history are new in this edition. *Source:* this study.
+
+## A.3 Code map {.unnumbered #sec-app-code}
+
+`r run_info()`
+
+{{< include sections/s_codemap.qmd >}}
+
+## A.4 Revision history {.unnumbered #sec-app-revisions}
+
+```{r}
+#| label: tbl-revisions
+#| tbl-cap: "Revision history"
+tab(data.frame(
+  Edition = as.character(1:8),
+  Date = c("29 August 2026", "8 September 2026", "15 October 2026", "25 October 2026", "19 November 2026", "24 November 2026", "24 November 2026", "26 November 2026"),
+  Changes = c(
+    "First edition.",
+    "Reproducible edition: the report was rendered from the deposited analysis bundle, so the code that made each number is shown with it; estimates unchanged from the first edition.",
+    "Cleaning and analysis re-run from the data in the project folder; layout in Quarto with a question for each section. Corrections: the severity labels of the casemix groups (2 mild, 3 moderate, 4 severe), the count of comorbid conditions per patient, which no longer places 4,179 patients without a coded field in the group of three or more, and the 30-day readmission, which orders two admissions on one date by the date of discharge.",
+    "Report rebuilt from the data in the project folder. Corrections: the community values of 2.01% (2018) and 0.48% (2023) are shown as two levels from two instruments and no longer as a fall, with a table of the alignments the data allow; national members per year read from the DJSN data, with the rate of 2024 left blank; provincial, island, segment and service-desert rates labelled as ten-year cumulative proportions; the statement that the pneumococcal vaccine was outside the schedule removed.",
+    paste("Rewritten as a paper organised by eight research questions: Introduction, Conceptual framework and hypotheses, Data, Methods, Results, Discussion, Data still required and Answers to the research questions, with an abstract, a list of checked sources, a code map and this history; ARC page style in the infectious-disease palette; no code is shown on the page. English only.",
+          "Corrections, earlier figure to new figure in @tbl-corrections: (1) the recorded shares of conditions use the patients with a hospital claim as the denominator; (2) the readmission share is stated against the repeat admissions and, in addition, against all admissions; (3) the link of a hospital claim to a primary-care referral is described as recorded from 2018 and still present in 2024; (4) the patients of JKN are set against the survey count of the same year, 2023, where the earlier table used the patients of 2024; (5) the diagnoses and vaccine markers carry English names.",
+          "Every number in the text comes from the number register; every exhibit of the earlier edition is kept (Appendix A.2). Figures carry no title of their own, and the caption holds title, unit, limit and source. The sources of the literature were checked against PubMed or the website of the publisher.",
+          "English wording revised for the reader in a language pass with Codex Luna, and every change was read against the earlier text."),
+    "Reader language: builder terms and references to builder appendices removed from the reader's text; no number changed.",
+    "Two remaining references to earlier editions, in the description of the order of the diagnosis fields, replaced by plain words; no number changed.",
+    "English wording revised throughout under the ARC Editorial Standard (substantive prose edit). Numbers, exhibits and pages unchanged."),
+  check.names = FALSE))
+```
+
+*Source:* this study.

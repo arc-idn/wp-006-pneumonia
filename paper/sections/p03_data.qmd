@@ -1,0 +1,86 @@
+# Data {#sec-data}
+
+## Sources {#sec-sources}
+
+The paper uses the regular sample of the BPJS Kesehatan Sample Data, the 1% household sample of members, to measure patients, claims, membership and weights (@tbl-sources). The regular sample draws whole households from all JKN members. The regular sample therefore describes trends over time and rates per member without a seed year. The Basic Health Research of 2018 (Riskesdas) and the Indonesia Health Survey of 2023 (SKI) provide the community reference. The National Social Security Council (DJSN) provides JKN membership totals for 2015-2023. The claim rows of the regular sample are cleaned and tabulated for every result.
+
+```{r}
+#| label: tbl-sources
+#| tbl-cap: "Data sources"
+tab(data.frame(
+  Source = c("Hospital (FKRTL) claims, regular sample", "Primary-care (FKTP) claims, regular sample", "Membership rows of the patients, regular sample",
+             "Membership of JKN, regular sample", "Riskesdas 2018 and SKI 2023", "National JKN membership 2015-2023 (DJSN)"),
+  `Content` = c(paste0(N$fkrtl_rows$text, " claims, 2015-2024, of the ", N$fkrtl_pers$text, " people with a case code"),
+                paste0(N$fktp_rows$text, " claims with a case code, 2015-2024"),
+                paste0(N$member_rows$text, " rows, one for each patient and year of membership"),
+                paste0(N$n_member$text, " people, grouped into ", N$genm_cells$text, " cells by segment, province, sex, class and age"),
+                "Individual records of both surveys, summarised to totals by sampling unit and age group",
+                "One total for each year"),
+  `How it is used` = c("Case definition, hospital visits, length of stay, diagnoses, deaths, referral, conditions, verified amount",
+                       "Case definition and primary-care visits", "Province and district of residence and of the registered facility",
+                       "Comparison population for the representation index and the denominators of the served rates",
+                       "Community prevalence of pneumonia and acute respiratory infection, immunisation coverage",
+                       "Denominator of the served rate per 100,000 members"),
+  check.names = FALSE))
+```
+
+*Note.* Rows are sample records and are not weighted. Only columns used in the analysis are retained. *Source:* this study.
+
+## Cohort and case definition {#sec-cohort}
+
+A case is a person with at least one claim carrying a pneumonia or acute lower respiratory infection code from the tenth revision of the International Classification of Diseases (J12 to J18 for pneumonia and J20 to J22 for acute bronchitis, bronchiolitis and unspecified acute lower respiratory infection) [@whoicd10]. In a hospital claim, the code may appear in the admission diagnosis, either of the two primary diagnosis fields, the final diagnosis field or the secondary diagnoses. In a primary-care claim, the code must appear in the diagnosis field. The cohort contains `r N$n_cohort$text` patients among the `r N$n_member$text` members of the regular sample. The cohort includes `r N$n_fkrtl_pts$text` patients with a hospital claim carrying a case code (@tbl-cohort-flow). The cohort has `r N$claims_case$text` hospital claims and `r N$fktp_rows$text` primary-care claims with a case code.
+
+```{r}
+#| label: tbl-cohort-flow
+#| tbl-cap: "Flow of the cohort"
+t_cohort_flow()
+```
+
+*Note.* Unique patients in the sample, not weighted. A patient with a code at both levels counts in each of the two middle rows and once in the last row. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+Across all contacts, each patient is assigned the lowest-ranked diagnostic group among unspecified pneumonia (J18), pneumonia with a named pathogen or type (J12 to J17), and other lower respiratory infection (J20 to J22). The analysis uses only the two pneumonia groups for severity, length of stay, case fatality and readmission, excluding J20 to J22 because acute bronchitis and bronchiolitis are milder illnesses often managed in primary care.
+
+## Measures and definitions {#sec-measures}
+
+@tbl-measures lists the main measures. The analysis counts a patient once in a year and once in the decade. Each visit or claim a facility files counts separately, and an inpatient episode is one admission. Every figure names the unit.
+
+```{r}
+#| label: tbl-measures
+#| tbl-cap: "Main measures and how each is defined"
+tab(data.frame(
+  Measure = c("Patient served", "Rate per 100,000 members", "Served rate by segment, province or island", "Diagnostic group",
+              "Visit and claim", "Length of stay", "Case fatality in hospital", "Readmission within 30 days",
+              "Condition recorded", "Verified amount", "Concentration of spending", "Representation index"),
+  Definition = c(
+    "A person with at least one claim with a case code in the year; the weight is the sample weight PSTV15",
+    "Weighted patients served in a year, divided by the number of members of JKN in that year from DJSN; blank where DJSN gives no total",
+    "Weighted patients served in 2015-2024, divided by the weighted people enrolled in the group at any time in 2015-2024: a cumulative proportion over ten years",
+    "Unspecified pneumonia (J18), pneumonia with a named pathogen or type (J12-J17), other lower respiratory infection (J20-J22); one group for each patient, the lowest rank over all contacts",
+    "One record filed by a hospital or a primary-care facility; weighted by PSTV15",
+    "Date of discharge minus date of admission for an inpatient episode with pneumonia (J12-J18), 0 to 365 days",
+    "Inpatient episodes with pneumonia (J12-J18) ending in death in hospital (discharge status FKL14 = 3), divided by all such episodes",
+    "Admissions of a patient followed by a pneumonia admission 0 to 30 days after the discharge; admissions ordered by date of admission, then date of discharge",
+    "A code of the condition in the admission diagnosis or the secondary diagnoses of any hospital claim of the patient, not weighted",
+    "The amount verified by BPJS Kesehatan for the claim (field FKL48), in rupiah, above zero, weighted by PSTV15; hospital claims only",
+    "Share of the total amount carried by the patients with the highest total amount, ranked by cost and weighted",
+    "The share of patients in a group divided by the share of JKN members in the same group; 1 means proportional"),
+  check.names = FALSE))
+```
+
+*Note.* FKL fields come from the hospital claim file and FKP fields from the primary-care file. Weights come from the regular sample. *Source:* this study.
+
+## What the data checks found {#sec-checks}
+
+Five checks informed how the results were interpreted. First, the admission diagnosis (field FKL15A) is empty in all hospital claims from 2015 and 2016 and in about `r N$fkl15a_1718$text` of claims from 2017 and 2018. The diagnosis of a claim is therefore read from the first filled field among four (FKL15A, FKL16, FKL17A and FKL18), then from the secondary diagnoses, as the thematic standard of JKN analyses prescribes. Reversing the order of FKL16 and FKL17A leaves every claim's code unchanged. The J18 share is the same under the standard and alternative field orders (@sec-assumptions). The analysis reads conditions recorded with pneumonia only from FKL15A and the secondary diagnoses. Conditions recorded in 2015 and 2016, and to a lesser degree in 2017 and 2018, are therefore under-recorded.
+
+Second, `r N$pt_missing$text` patients (`r N$pt_missing_pct$text`) have no sex, age, segment or class recorded on any claim, and `r N$pt_noprov$text` patients have no valid province. Third, the weighted membership file count (`r N$gen_wt$text` people, one record per person) exceeds the DJSN count for 2023 (`r N$members_2023$text`) because the file covers everyone enrolled at any time. The served rates by segment, province and island use the membership file as the denominator and are cumulative proportions, while the served rate per 100,000 members uses the annual DJSN total.
+
+Fourth, sample weights range from `r N$w_min$text` to `r N$w_max$text`, with a median of `r N$w_med$text`. The effective sample size for patients is `r N$kish$text` against `r N$n_cohort$text` patients (`r N$kish_pct$text`). Sample estimates therefore carry more uncertainty than the patient count suggests, and the paper reports no confidence interval for a claims estimate. Fifth, the length-of-stay calculation excludes `r N$los_excl$text` inpatient episodes with a stay outside 0 to 365 days, and `r N$cost_zero$text` hospital claims with a case code have no positive verified amount.
+
+```{r}
+#| label: tbl-validator
+#| tbl-cap: "Arithmetic checks of the tables"
+t_validator()
+```
+
+*Note.* Each row compares a figure from one table with the figure the same data must produce in another. OK means both figures agree. *Source:* this study.
